@@ -29,7 +29,7 @@ other websites is needed."""))
 
 C.append(md("## 1. Setup\nGets the repository (code and data) and installs the libraries."))
 C.append(code(f"""import os, sys, subprocess
-REPO_URL = 'https://github.com/MalekHaouet/{REPO}.git'   # set once after creating the repo
+REPO_URL = 'https://github.com/MalekHaouet/{REPO}.git'
 
 if not os.path.exists('src/run_all.py'):                 # not already inside the project
     if not os.path.exists('{REPO}/src/run_all.py'):
@@ -69,7 +69,8 @@ C.append(code("!python src/tests.py"))
 C.append(md("""## 4. Run the pipeline
 Quick mode rebuilds the economic-value analysis, every figure and every table from the
 saved forecasts. Full mode first re-estimates all models (Table 1, Table 2 for the US and the
-euro curves, the leaked-timing version, slope regressions and the two diagnostics)."""))
+euro curves, the leaked-timing version, slope regressions and the two diagnostics).
+Table and figure numbers below follow the manuscript."""))
 C.append(code("""FULL_RUN = False
 cmd = 'python src/run_all.py' + (' --full' if FULL_RUN else '')
 !{cmd}"""))
@@ -80,27 +81,27 @@ pd.set_option('display.max_columns', 30); pd.set_option('display.width', 250)
 show = lambda f: display(pd.read_csv('tables/' + f))"""))
 
 items = [
- ('Figure 1. How much the look-ahead error inflates each model',
-  'Difference between R² with the original timing (training on returns up to the forecast date) and clean timing, US equal-weighted portfolio.',
-  'img', 'fig1_leak_by_model.png'),
- ('Figure 2. The US bond premium changed regime',
-  'Average one-year excess return of the 10-year bond by decade. The first training window (1971-88) holds the 1970s, when bondholders lost money.',
-  'img', 'fig2_us_premium_by_decade.png'),
- ('Table 2 and Annex Table A2. Yields-only models, US, clean timing (out-of-sample R², %)',
+ ('Figure 1. The real-time forecasting rule',
+  'A forecast made at month t learns only from bonds whose one-year holding period had ended by t.', 'img', 'fig1_realtime_protocol.png'),
+ ('Table 3 and Annex Table A2. US, yield predictors only, clean timing (out-of-sample R², %)',
   'R² above zero means the model beats the historical-mean forecast. Stars give Clark-West significance (* 10%, ** 5%, *** 1%). The last columns show the figures reported in the paper.',
   'tab', 'table1_yields_only.csv'),
- ('Table 3 and Annex Table A3. Yield curve plus macro data (out-of-sample R², %)',
+ ('Figure 2. How much the original timing flatters each model',
+  'R² with the original timing minus R² under the clean real-time rule, US equal-weighted portfolio.', 'img', 'fig2_leak_by_model.png'),
+ ('Figure 3. The average bond premium moved between training and test years',
+  'A. US ten-year excess return by decade. B. Euro AAA ten-year bond, realised excess return against the benchmark forecast.', 'img', 'fig3_premium_shift.png'),
+ ('Table 4 and Annex Table A3. Yield curve plus macro data (out-of-sample R², %)',
   'US 1990-2017 and euro area 2016-2025. "US EW leaked" uses the original timing. The last row is a naive forecast of zero premium.',
   'tab', 'table2_macro.csv'),
- ('Figure 3. Accuracy by maturity on the three curves', '', 'img', 'fig3_r2_by_maturity.png'),
- ('Table 4. The average premium moved between training and test years', '', 'tab', 'table6_premium_shift.csv'),
- ('Figure 4. Which inputs the networks rely on', 'Share of gradient importance by input group and maturity.', 'img', 'fig4_group_importance.png'),
- ('Table 5 (full version). Economic value for a mean-variance investor',
+ ('Figure 4. Out-of-sample R² by maturity on the three curves', '', 'img', 'fig4_r2_by_maturity.png'),
+ ('Table 5. The average premium moved between training and test years', '', 'tab', 'table6_premium_shift.csv'),
+ ('Figure 5. What the networks rely on', 'Share of input importance by group and maturity (%).', 'img', 'fig5_group_importance.png'),
+ ('Table 6 (full version). Economic value for a mean-variance investor',
   'CER: certainty-equivalent gain over the historical-mean investor, % per year (risk aversion 5). DM p: Diebold-Mariano p-value. Net figures charge 5 bps per unit traded. Break-even: trading cost that would erase the gain. "Cash" holds only the 1-year bill.',
   'tab', 'table3_economic_value.csv'),
- ('Figure 5. Cumulative returns of the strategies', '', 'img', 'fig5_cumulative_returns.png'),
+ ('Figure 6. Cumulative out-of-sample returns', '', 'img', 'fig6_cumulative_returns.png'),
  ('Annex Table A4 (full version). Robustness across subperiods and the business cycle', '', 'tab', 'table4_robustness.csv'),
- ('Table 2 last column and Annex Table A5. Diagnostics: stationary inputs and the macro publication lag', '', 'tab', 'table5_diagnostics.csv'),
+ ('Table 3 last column and Annex Table A5. Diagnostics: stationary inputs and the macro publication lag', '', 'tab', 'table5_diagnostics.csv'),
 ]
 for title, text, kind, f in items:
     C.append(md(f'### {title}\n{text}'))
@@ -109,11 +110,11 @@ for title, text, kind, f in items:
 C.append(md("""## 6. Where each result is produced
 | Output | Script |
 |---|---|
-| Table 1 | `src/run_t1.py` |
-| Table 2, Figures 2-4 inputs | `src/run_t2.py` |
+| Table 3 | `src/run_t1.py` |
+| Table 4, Figures 2, 4, 5 inputs | `src/run_t2.py` |
 | Slope and Fama-Bliss regressions | `src/run_restricted.py` |
-| Table 3, Table 4, Figure 5 inputs | `src/run_econ.py` |
-| Table 5 | `src/run_spreads.py`, `src/run_lag.py` |
+| Table 6, Annex Table A4, Figure 6 inputs | `src/run_econ.py` |
+| Table 3 last column, Annex Table A5 | `src/run_spreads.py`, `src/run_lag.py` |
 | All figures / all tables | `src/make_figs.py` / `src/make_tables.py` |
 
 Core code: `src/data.py` (data), `src/backtest.py` (real-time forecasting loop and tests),
