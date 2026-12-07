@@ -1,7 +1,7 @@
 {
  "US_clean": {
   "groups": [
-   "Forward rates",
+   "Yield curve",
    "Output and income",
    "Orders and inventories",
    "Labor market",
@@ -99,7 +99,7 @@
  },
  "EA_AAA": {
   "groups": [
-   "Forward rates",
+   "Yield curve",
    "Real activity",
    "Financial",
    "Prices and money",
@@ -157,7 +157,7 @@
  },
  "EA_ALL_sp": {
   "groups": [
-   "Forward rates",
+   "Yield curve",
    "Credit spread",
    "Real activity",
    "Financial",
