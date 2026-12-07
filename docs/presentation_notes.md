@@ -27,9 +27,10 @@ without checking its timing.
 ## Likely questions
 
 **Why do your numbers differ from the paper?** Three reasons, each measured. The timing rule
-(Figure 1), the shift in the average premium after the 1970s (Figure 2, Table 4), and rate
+(Figures 1 and 2), the shift in the average premium after the 1970s (Figure 3, Table 5), and rate
 levels that drift outside the training range. Switching to stationary forward spreads lifts ridge
-from −61 to +10 percent at ten years (Table 2). The rest is their different yield data.
+from −61 to +10 percent at ten years (Table 3). The rest is likely their own yield data and their
+larger ensembles.
 
 **Is the timing rule too strict?** No. The return earned from t to t+12 only exists at t+12.
 Training on it at t is information nobody had. The unit test in `src/tests.py` checks the rule.
@@ -53,3 +54,12 @@ re-estimation with 100 network starts, and euro member-country curves where cred
 **Did you write the code yourself?** Yes, an independent re-implementation from the paper's
 description, with numpy networks, validated by known-answer tests. Claude assisted with coding,
 debugging and drafting, as acknowledged on the cover.
+
+## On the day (3-minute slot)
+
+1. Open the manuscript PDF or your slides on the classroom computer.
+2. Keep the Colab link ready (it is on the manuscript cover). If there is time for a demo, open it,
+   click Runtime > Run all, then "Run anyway" on Colab's GitHub warning. Quick mode finishes in
+   about one minute and prints ALL TESTS PASSED, then shows every table and figure.
+3. The figure to point at is Figure 3: the euro benchmark kept forecasting +4 percent while bonds
+   lost 1.6 percent a year. It carries the main message in one picture.
