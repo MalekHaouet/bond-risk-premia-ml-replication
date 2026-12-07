@@ -13,7 +13,8 @@ all ratings) with a test of whether sovereign credit risk adds predictability.
 ## Run it
 
 **Google Colab.** Click the badge, then `Runtime > Run all`. The first cell clones this
-repository (set `REPO_URL` to this repository's address once).
+repository and installs the libraries; Colab shows a standard warning for notebooks loaded
+from GitHub, click "Run anyway".
 
 **Locally.**
 ```bash
@@ -51,6 +52,7 @@ src/
   run_lag.py            diagnostic: macro data lagged one month
   run_econ.py           economic value, subperiods, business cycle
   make_figs.py, make_tables.py   all figures and tables
+  labels.py             plain-language model names and the figure palette
   tests.py              self-checks (known-answer tests of the engine, timing and portfolio)
   run_all.py            single entry point
 data/                   every input file, unchanged from the public sources
